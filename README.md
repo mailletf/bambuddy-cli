@@ -12,6 +12,14 @@ A terminal CLI companion for [Bambuddy](https://github.com/maziggy/bambuddy) —
   └─────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+## The problem this solves
+
+Bambu Lab's **AMS Lite** does not read RFID tags. When you load a third-party spool (no RFID chip), the printer reports the slot as occupied but has no filament metadata — Bambuddy's web UI has no way to link that slot to a spool in your inventory.
+
+This CLI works around the limitation by calling Bambuddy's assignment API directly, letting you map any inventory spool to any AMS slot by ID regardless of whether the printer can identify it automatically.
+
+It also lets you enrich completed print records from the terminal — adding cost, notes, tags, a link to the model page, failure reason, and more — without opening the web UI.
+
 ## Requirements
 
 - Python 3.8+
